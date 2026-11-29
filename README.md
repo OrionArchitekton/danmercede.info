@@ -61,12 +61,13 @@ All identity content is hardcoded in `constants.ts`:
 
 Deployed on Vercel. `vercel.json` defines:
 
-- An SPA rewrite of `/(.*)` to `/index.html`.
+- `Cache-Control: public, max-age=31536000, immutable` for `/assets/(.*)`.
 - `Content-Type: application/xml` and `Cache-Control: public, max-age=3600` headers for
   `/sitemap.xml`.
 
 The site is SEO-tuned: `public/robots.txt` (allow `/`, disallow `/admin`, `/api`,
-`/preview`, `/draft`, `/_next/`, `/static/`), `public/sitemap.xml`, favicons,
+`/preview`, `/draft`, with explicit allow groups for AI crawlers such as GPTBot and
+ClaudeBot), `public/sitemap.xml`, favicons,
 `apple-touch-icon`, `site.webmanifest`, and Open Graph / Twitter meta in `index.html`.
 The page also offers a Print / PDF action (`window.print`) with print-specific `@media`
 CSS in `index.html`.
@@ -99,5 +100,6 @@ URLs the profile and app actually reference:
 
 ## Notes
 
-This repo is private (`package.json` version `0.0.0`) and has no `LICENSE` file, no CI
-workflows, no test suite, and no lint config.
+This repo is private (`package.json` version `0.0.0`) and has no `LICENSE` file and no
+lint config. CI runs via `.github/workflows/ci.yml` and `.github/workflows/prod-smoke.yml`,
+and `npm test` runs the `tsx --test` suites in `tests/`.
